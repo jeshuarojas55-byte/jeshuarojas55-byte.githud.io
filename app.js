@@ -34,7 +34,7 @@ var S={perfil:null,docente:false,docMail:'',misIds:[],uid:null,canTeach:true,loc
   raw:{alumnos:[],docs:[],decisiones:[],revisiones:[]},alumnos:[],docs:[],avisos:[],calif:[],bitacora:[],leidos:{},got:{},
   sel:null,tri:null,triAl:null,filtro:'todos',etab:'sol',assets:null,downloads:null,prefsDoc:null,busy:{},intentos:0,bloqueo:0,bitWatch:false};
 var store=null;
-var API='http://localhost:8000';
+var API='https://jeshuarojas55-byte-githud-io.onrender.com';
 
 /* ---------- Utilidades y JWT ---------- */
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k)||'';if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}return ''}
