@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Inscripciones CBTIS 213</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- PANTALLA INICIAL DE SELECCIÓN DE PERFIL -->
+<section class="portal-gate" id="v-portal">
+  <div class="gate-box">
+    <div class="gate-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="var(--ink)"/><path d="M11 12h13a5 5 0 0 1 5 5v11H16a5 5 0 0 1-5-5V12Z" fill="#fff"/><path d="M26 8l4 4-9 9-5 1 1-5 9-9Z" fill="var(--accent)"/></svg>
+      <div>
+        <p class="eyebrow">Ciclo escolar 2026–2027</p>
+        <h1>Portal Escolar CBTIS 213</h1>
+      </div>
+    </div>
+    <p class="lede">Selecciona cómo deseas ingresar al sistema para continuar.</p>
+
+    <div class="gate-cards">
+      <button type="button" class="card gate-card" data-enter="alumno">
+        <span class="gate-tag">Portal Estudiantil</span>
+        <span class="gate-title">Continuar como Alumno</span>
+        <span class="gate-desc muted">Consulta el inicio, realiza tu inscripción o inicia sesión con tu cuenta.</span>
+        <span class="btn">Entrar como Alumno →</span>
+      </button>
+
+      <button type="button" class="card gate-card" data-enter="docente">
+        <span class="gate-tag">Panel Académico</span>
+        <span class="gate-title">Continuar como Docente</span>
+        <span class="gate-desc muted">Revisa solicitudes de ingreso, valida expedientes, captura calificaciones y envía avisos.</span>
+        <span class="btn alt">Entrar como Docente →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ENCABEZADO -->
+<header class="top" id="main-header" hidden>
+  <div class="top-in">
+    <a class="brand" href="#inicio" id="brand-link" aria-label="CBTIS 213, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#fff"/><path d="M11 12h13a5 5 0 0 1 5 5v11H16a5 5 0 0 1-5-5V12Z" fill="var(--ink)"/><path d="M26 8l4 4-9 9-5 1 1-5 9-9Z" fill="var(--accent)"/></svg>
+      <span>CBTIS 213<small id="brand-sub">Portal Escolar</small></span>
+    </a>
+    <nav id="nav" aria-label="Principal"></nav>
+    <div class="who">
+      <button type="button" class="btn-switch" id="doc-logout" hidden>Cerrar sesión</button>
+      <button type="button" class="btn-switch" id="switch-role">Cambiar perfil</button>
+      <div class="avatar" id="av" aria-hidden="true">·</div><span id="who-name">Cargando…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main-wrap" hidden>
+<div class="notice" id="net-note" role="status" hidden></div>
+
+<!-- ==================== SECCIONES DEL ALUMNO ==================== -->
+<section class="view" id="v-inicio" hidden>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Ciclo escolar 2026–2027 · Espacio del Alumno</p>
+      <h1 style="margin-top:10px">Tu inscripción y acceso estudiantil, <em>en un solo lugar</em>.</h1>
+      <p class="lede">Registra tu solicitud de ingreso o inicia sesión si ya cuentas con acceso en el plantel.</p>
+      <div class="cta">
+        <a class="btn" href="#registro">Inscripción</a>
+        <a class="btn alt" href="#login">Iniciar sesión</a>
+      </div>
+    </div>
+    <div class="card login" id="access"><p class="muted">Cargando tu información…</p></div>
+  </div>
+
+  <div class="how">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2 style="margin-top:8px">Proceso rápido</h2>
+    <ol class="how-steps">
+      <li class="card"><b class="num">1</b><h3>Completa tu inscripción</h3><p class="muted">Llena tus datos personales, datos del tutor y carga tus documentos en 3 pasos.</p><a href="#registro">Ir a inscripción</a></li>
+      <li class="card"><b class="num">2</b><h3>Guarda tu folio</h3><p class="muted">Al enviar tu solicitud recibirás un folio para dar seguimiento con control escolar.</p><a href="#registro">Iniciar trámite</a></li>
+      <li class="card"><b class="num">3</b><h3>Inicia sesión</h3><p class="muted">Al iniciar sesión se habilitan tu resumen, calificaciones, documentos y avisos.</p><a href="#login">Ir a iniciar sesión</a></li>
+    </ol>
+  </div>
+
+  <div class="cal">
+    <div>
+      <p class="eyebrow">Fechas del ciclo</p>
+      <h2 style="margin-top:8px">Próximas fechas importantes</h2>
+      <p class="muted" style="margin-top:10px">Aquí aparecen los eventos que publica el plantel.</p>
+    </div>
+    <ol id="cal-list"></ol>
+  </div>
+</section>
+
+<section class="view" id="v-registro" hidden>
+  <div class="head"><div><p class="eyebrow">Nuevo ingreso</p><h2 style="margin-top:6px">Inscripción de alumno</h2><p class="muted">Completa los tres pasos. Puedes volver al anterior sin perder lo escrito.</p></div></div>
+  <ol class="steps" id="steps">
+    <li class="on"><b>1</b>Alumno</li><li><b>2</b>Tutor</li><li><b>3</b>Documentos</li>
+  </ol>
+  <form class="card form-card" id="reg" novalidate>
+    <fieldset data-step="0">
+      <legend>Datos del alumno</legend>
+      <div class="grid2">
+        <div class="field"><label for="nom">Nombre(s)</label><input id="nom" required autocomplete="off" maxlength="60"></div>
+        <div class="field"><label for="ape">Apellidos</label><input id="ape" required autocomplete="off" maxlength="80"></div>
+        <div class="field"><label for="nac">Fecha de nacimiento</label><input id="nac" type="date" required></div>
+        <div class="field"><label for="curp">CURP</label><input id="curp" maxlength="18" required style="text-transform:uppercase" placeholder="18 caracteres" autocomplete="off"><span class="hint">Aparece en el acta de nacimiento.</span></div>
+        <div class="field"><label for="gr">Semestre al que ingresa</label><select id="gr" required><option value="">Selecciona</option><option>1.° semestre</option><option>2.° semestre</option><option>3.° semestre</option><option>4.° semestre</option><option>5.° semestre</option><option>6.° semestre</option></select></div>
+        <div class="field"><label for="tur">Turno</label><select id="tur" required><option value="">Selecciona</option><option>Matutino</option><option>Vespertino</option></select></div>
+      </div>
+      <div class="field"><label for="proc">Escuela de procedencia</label><input id="proc" placeholder="Nombre de la escuela anterior" maxlength="100"></div>
+    </fieldset>
+
+    <fieldset data-step="1" hidden>
+      <legend>Madre, padre o tutor</legend>
+      <div class="grid2">
+        <div class="field"><label for="tn">Nombre completo</label><input id="tn" required autocomplete="name" maxlength="100"></div>
+        <div class="field"><label for="par">Parentesco</label><select id="par" required><option value="">Selecciona</option><option>Madre</option><option>Padre</option><option>Tutor legal</option><option>Otro familiar</option></select></div>
+        <div class="field"><label for="tel">Teléfono celular</label><input id="tel" type="tel" required autocomplete="tel" placeholder="10 dígitos"></div>
+        <div class="field"><label for="mail">Correo electrónico</label><input id="mail" type="email" required autocomplete="email"><span class="hint">Correo de contacto del tutor. También sirve para iniciar sesión.</span></div>
+      </div>
+      <div class="field"><label for="dom">Domicilio</label><input id="dom" required autocomplete="street-address" placeholder="Calle, número, colonia, municipio" maxlength="160"></div>
+      <div class="grid2">
+        <div class="field"><label for="emn">Contacto de emergencia</label><input id="emn" maxlength="100"></div>
+        <div class="field"><label for="emt">Teléfono de emergencia</label><input id="emt" type="tel"></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-step="2" hidden>
+      <legend>Documentación</legend>
+      <p class="muted" style="font-size:.9rem">PDF o foto legible, hasta 5 MB por archivo.</p>
+      <div>
+        <div class="req"><div class="nm"><b>Acta de nacimiento</b><small>Copia certificada</small></div><input type="file" accept=".pdf,image/*" data-tipo="acta" aria-label="Subir acta de nacimiento"></div>
+        <div class="req"><div class="nm"><b>CURP</b><small>Formato actualizado</small></div><input type="file" accept=".pdf,image/*" data-tipo="curp" aria-label="Subir CURP"></div>
+        <div class="req"><div class="nm"><b>Comprobante de domicilio</b><small>No mayor a 3 meses</small></div><input type="file" accept=".pdf,image/*" data-tipo="domicilio" aria-label="Subir comprobante de domicilio"></div>
+        <div class="req"><div class="nm"><b>Certificado o boleta del grado anterior</b><small>Solo si viene de otra escuela</small></div><input type="file" accept=".pdf,image/*" data-tipo="certificado" aria-label="Subir certificado"></div>
+        <div class="req" style="border-bottom:1px solid var(--line)"><div class="nm"><b>Cartilla de vacunación</b><small>Opcional</small></div><input type="file" accept=".pdf,image/*" data-tipo="cartilla" aria-label="Subir cartilla de vacunación"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="priv" required><span>He leído el <a href="#privacidad" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo el uso de los datos del alumno para fines escolares.</span></label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn alt" id="prev" hidden>Atrás</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn" id="next">Continuar</button>
+      <button type="submit" class="btn" id="send" hidden>Enviar inscripción</button>
+    </div>
+  </form>
+
+  <div class="card done-box" id="regdone" hidden>
+    <p class="eyebrow">Solicitud recibida</p>
+    <h2 style="margin-top:6px">Inscripción enviada</h2>
+    <p class="muted" style="margin-top:10px">El plantel revisará tus datos. Guarda tu folio para dar seguimiento.</p>
+    <span class="folio" id="folio">REG-2026-000000</span>
+    <p class="muted" style="margin-top:16px"><b>Tu clave de acceso</b> (para iniciar sesión junto con tu folio):</p>
+    <span class="folio" id="clave">XXXX-XXXX</span>
+    <p class="notice">Anota o toma captura de tu folio y tu clave ahora. La clave no se vuelve a mostrar; si la pierdes, control escolar puede generar una nueva.</p>
+    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#inicio">Volver a inicio</a><button class="btn alt" id="again" type="button">Registrar otro alumno</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-login" hidden>
+  <div class="head">
+    <div>
+      <p class="eyebrow">Acceso estudiantil</p>
+      <h2 style="margin-top:6px">Iniciar sesión</h2>
+      <p class="muted">Ingresa con tu matrícula, folio o correo registrado y tu contraseña.</p>
+    </div>
+  </div>
+
+  <div class="card form-card" id="login-card">
+    <div id="session-banner" class="banner b-ok" hidden>
+      <div>
+        <b id="session-title">Sesión activa</b>
+        <span id="session-desc"></span>
+      </div>
+      <button type="button" class="btn alt sm" id="logout-btn">Cerrar sesión</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <fieldset style="gap:14px">
+        <legend>Datos de acceso</legend>
+        <div class="field">
+          <label for="login-id">Matrícula, folio o correo electrónico</label>
+          <input id="login-id" type="text" required autocomplete="username" placeholder="Ej. 26-0482, REG-2026-1042 o correo">
+        </div>
+        <div class="field">
+          <label for="login-pass">Clave de acceso</label>
+          <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Ej. K7MQ-3WXD">
+          <span class="hint">Usa la clave de acceso que recibiste al terminar tu inscripción. Si la perdiste, pide una nueva en control escolar.</span>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <a class="btn alt" href="#registro">¿Aún no estás inscrito? Inscríbete</a>
+        <button type="submit" class="btn">Iniciar sesión</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-panel" hidden>
+  <div class="head"><div><p class="eyebrow">Resumen</p><h2 style="margin-top:6px">Resumen del alumno</h2><p class="muted">Estado de la inscripción, pendientes y avisos recientes.</p></div></div>
+  <div id="panel-body"></div>
+</section>
+
+<section class="view" id="v-boletas" hidden>
+  <div class="head">
+    <div><p class="eyebrow" id="bol-who">Calificaciones</p><h2 style="margin-top:6px">Calificaciones</h2><p class="muted" style="margin-top:6px">Elige un parcial para ver la calificación de cada asignatura.</p></div>
+    <div class="seg" role="group" aria-label="Parcial" id="seg">
+      <button type="button" data-t="0" aria-pressed="false">1.er parcial</button>
+      <button type="button" data-t="1" aria-pressed="false">2.º parcial</button>
+      <button type="button" data-t="2" aria-pressed="false">3.er parcial</button>
+    </div>
+  </div>
+  <div id="bol-body"></div>
+</section>
+
+<section class="view" id="v-documentos" hidden>
+  <div class="head"><div><p class="eyebrow">Expediente del alumno</p><h2 style="margin-top:6px">Documentos</h2><p class="muted">Sube los archivos que falten. El plantel los revisa y avisa si algo debe corregirse.</p></div></div>
+  <p class="legend"><span><span class="pill p-pen">Pendiente</span> aún no lo subes</span><span><span class="pill p-rev">En revisión</span> el plantel lo está revisando</span><span><span class="pill p-ok">Validado</span> está listo</span><span><span class="pill p-bad">Rechazado</span> súbelo de nuevo</span></p>
+  <div id="docs-body"></div>
+</section>
+
+<section class="view" id="v-avisos" hidden>
+  <div class="head">
+    <div><p class="eyebrow">Notificaciones</p><h2 style="margin-top:6px">Avisos del plantel</h2></div>
+    <button class="btn alt sm" type="button" id="readall">Marcar todo como leído</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">
+    <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="chip" type="button" data-f="aviso" aria-pressed="false">Avisos</button>
+    <button class="chip" type="button" data-f="boleta" aria-pressed="false">Calificaciones</button>
+    <button class="chip" type="button" data-f="documento" aria-pressed="false">Documentos</button>
+    <button class="chip" type="button" data-f="evento" aria-pressed="false">Eventos</button>
+  </div>
+  <div class="card list" id="avisos"></div>
+</section>
+
+<section class="view" id="v-privacidad" hidden>
+  <div class="head"><div><p class="eyebrow">Protección de datos</p><h2 style="margin-top:6px">Aviso de privacidad</h2></div></div>
+  <div class="card form-card">
+    <p><b>Pendiente de publicar.</b> Aquí debe ir el aviso de privacidad integral del plantel: quién es el responsable, qué datos se recaban (incluidos datos de menores y de salud), para qué se usan, con quién se comparten, cómo ejercer los derechos de acceso, rectificación, cancelación y oposición, y a dónde enviar solicitudes.</p>
+    <p class="muted" style="margin-top:12px">Mientras el plantel no apruebe y publique este texto, no se deben capturar datos de alumnos reales en el portal.</p>
+  </div>
+</section>
+
+<!-- ==================== INICIO DE SESIÓN DOCENTE ==================== -->
+<section class="view" id="v-docente-login" hidden>
+  <div class="head">
+    <div>
+      <p class="eyebrow">Acceso Académico</p>
+      <h2 style="margin-top:6px">Iniciar sesión como Docente</h2>
+      <p class="muted">Ingresa tu correo electrónico y contraseña para administrar el plantel.</p>
+    </div>
+  </div>
+
+  <div class="card form-card">
+    <form id="docente-login-form" novalidate>
+      <fieldset style="gap:14px">
+        <legend>Credenciales del personal</legend>
+        <div class="field">
+          <label for="doc-mail">Correo electrónico</label>
+          <input id="doc-mail" type="email" required autocomplete="email" placeholder="docente@cbtis213.edu.mx">
+        </div>
+        <div class="field">
+          <label for="doc-pass">Contraseña</label>
+          <input id="doc-pass" type="password" required autocomplete="current-password" placeholder="Ingresa tu contraseña">
+          <span class="hint">Versión de prueba: el acceso se valida con el permiso de tu cuenta en esta página. La contraseña todavía no se verifica; eso requiere el servidor.</span>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="btn alt" id="doc-cancel">Volver a selección</button>
+        <button type="submit" class="btn">Entrar al panel docente</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== VENTANA DEL DOCENTE ==================== -->
+<section class="view" id="v-escuela" hidden>
+  <div class="head">
+    <div>
+      <p class="eyebrow">Panel Docente y Administrativo</p>
+      <h2 style="margin-top:6px">Gestión Académica CBTIS 213</h2>
+      <p class="muted">Acepta inscripciones, valida documentos, captura calificaciones y publica avisos para los alumnos.</p>
+    </div>
+  </div>
+  <div class="seg tabs" id="etabs" role="group" aria-label="Secciones del panel" style="margin-bottom:16px">
+    <button type="button" data-t="sol" aria-pressed="true">Solicitudes</button>
+    <button type="button" data-t="doc" aria-pressed="false">Documentos</button>
+    <button type="button" data-t="cal" aria-pressed="false">Calificaciones</button>
+    <button type="button" data-t="avi" aria-pressed="false">Avisos</button>
+    <button type="button" data-t="bit" aria-pressed="false">Bitácora</button>
+    <button type="button" data-t="dat" aria-pressed="false">Datos de prueba</button>
+  </div>
+
+  <div id="e-sol" class="etab">
+    <div class="notice" id="clave-aviso" role="status" hidden></div>
+    <div class="card" style="margin-top:16px"><h3>Solicitudes de inscripción</h3><div id="sol-list" style="margin-top:8px"></div></div>
+    <div class="card" style="margin-top:16px"><h3>Alumnos inscritos</h3>
+      <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Matrícula</th><th>Alumno</th><th>Semestre y grupo</th><th>Tutor</th><th class="n">Documentos</th><th class="n">Promedio</th><th></th></tr></thead><tbody id="ins-body"></tbody></table></div>
+    </div>
+  </div>
+
+  <div id="e-doc" class="etab" hidden>
+    <div class="card"><h3>Documentos por revisar</h3><div id="dr-list" style="margin-top:8px"></div></div>
+  </div>
+
+  <div id="e-cal" class="etab" hidden>
+    <form class="card" id="calform" novalidate>
+      <h3>Publicar calificaciones</h3>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field"><label for="cf-al">Alumno</label><select id="cf-al"></select></div>
+        <div class="field"><label for="cf-tri">Parcial</label><select id="cf-tri"><option value="0">1.er parcial</option><option value="1">2.º parcial</option><option value="2">3.er parcial</option></select></div>
+      </div>
+      <div class="grades" id="grade-fields"></div>
+      <div class="grid2">
+        <div class="field"><label for="cf-fal">Faltas del parcial</label><input id="cf-fal" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="cf-obs">Observación del docente</label><input id="cf-obs" maxlength="240" placeholder="Opcional"></div>
+      </div>
+      <p class="muted" id="cf-status" style="font-size:.85rem;margin-top:12px"></p>
+      <div class="actions"><span style="flex:1"></span><button class="btn" type="submit">Publicar calificaciones</button></div>
+    </form>
+  </div>
+
+  <div id="e-avi" class="etab" hidden>
+    <form class="card" id="avform" novalidate>
+      <h3>Nuevo aviso</h3>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field"><label for="av-tipo">Tipo</label><select id="av-tipo"><option value="aviso">Aviso</option><option value="evento">Evento con fecha</option></select></div>
+        <div class="field"><label for="av-dest">Para</label><select id="av-dest"></select></div>
+      </div>
+      <div class="field" id="av-fecha-w" hidden style="margin-top:14px"><label for="av-fecha">Fecha del evento</label><input id="av-fecha" type="date"></div>
+      <div class="field" style="margin-top:14px"><label for="av-tit">Título</label><input id="av-tit" maxlength="120" required></div>
+      <div class="field" style="margin-top:14px"><label for="av-txt">Mensaje</label><textarea id="av-txt" rows="3" maxlength="600" required></textarea></div>
+      <div class="actions"><span style="flex:1"></span><button class="btn" type="submit">Enviar aviso</button></div>
+    </form>
+    <div class="card" style="margin-top:16px"><h3>Avisos enviados</h3><div id="av-list" style="margin-top:8px"></div></div>
+  </div>
+
+  <div id="e-bit" class="etab" hidden>
+    <div class="card"><h3>Bitácora de movimientos</h3><p class="muted" style="margin-top:6px">Registro de quién aceptó, validó, publicó o cambió algo. Se muestran los últimos 60 movimientos.</p><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Fecha</th><th>Quién</th><th>Acción</th><th>Detalle</th></tr></thead><tbody id="bit-list"></tbody></table></div></div>
+  </div>
+
+  <div id="e-dat" class="etab" hidden>
+    <div class="card">
+      <h3>Datos de prueba</h3>
+      <p class="muted" style="margin-top:8px;max-width:62ch">Carga un alumno inscrito y una solicitud pendiente para probar el flujo completo entre inscripción, inicio de sesión y ventana docente. Los alumnos de ejemplo entran con la matrícula 26-0482 y la clave DEMO-1234.</p>
+      <div class="row-actions" style="margin-top:16px"><button class="btn" type="button" id="seed">Cargar datos de ejemplo</button><button class="btn alt" type="button" id="unseed">Borrar datos de ejemplo</button></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Centro de Bachillerato Tecnológico Industrial y de Servicios No. 213</span><span id="foot-mode"></span></footer>
+</main>
+<script src="app.js">
+</script>
+<!-- CHATBOT DE AYUDA CBTIS 213 -->
+<button type="button" class="chat-fab" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir asistente virtual del CBTIS 213">
+  <span>Asistente CBTIS 213</span>
+</button>
+
+<aside class="chat-panel" id="chat-panel" aria-label="Asistente virtual" hidden>
+  <div class="chat-head">
+    <div>
+      <b>Asistente CBTIS 213</b>
+      <small id="chat-sub">Orientación sobre trámites y portal</small>
+    </div>
+    <button type="button" class="chat-close" id="chat-close" aria-label="Cerrar asistente">✕</button>
+  </div>
+
+  <div class="chat-quick" id="chat-quick">
+    <button type="button" class="chat-chip" data-q="inscripcion">¿Cómo inscribirme?</button>
+    <button type="button" class="chat-chip" data-q="documentos">Documentos</button>
+    <button type="button" class="chat-chip" data-q="login">Iniciar sesión</button>
+    <button type="button" class="chat-chip" data-q="calificaciones">Calificaciones</button>
+  </div>
+
+  <div class="chat-msgs" id="chat-msgs" role="log" aria-live="polite"></div>
+
+  <form class="chat-form" id="chat-form">
+    <label for="chat-input" class="sr">Escribe tu pregunta</label>
+    <input id="chat-input" type="text" placeholder="Escribe tu duda aquí..." autocomplete="off" maxlength="240">
+    <button type="submit" class="btn sm">Enviar</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
