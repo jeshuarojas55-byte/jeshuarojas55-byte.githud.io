@@ -30,7 +30,7 @@ app = FastAPI(title="API Portal CBTIS 213")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://jeshuarojas55-byte-githud-io.onrender.com"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
